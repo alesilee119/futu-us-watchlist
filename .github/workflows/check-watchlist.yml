@@ -1,0 +1,15 @@
+name: check watchlist
+
+on:
+  pull_request:
+  push:
+
+jobs:
+  one-line-json:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Reject a pretty-printed snapshot
+        run: |
+          python3 scripts/check_watchlist.py --self-test
+          python3 scripts/check_watchlist.py
